@@ -42,16 +42,34 @@ public class CityList {
      */
 
     public boolean hasCity (City city){
-        //boolean inlist = cities.contains(city);
-        return cities.contains(city);
+        boolean yesorno = false;
+        for (int i = 0; i < cities.size(); i++){
+            if (city.getCityName() == cities.get(i).getCityName()){
+                if (city.getProvinceName()==cities.get(i).getProvinceName()){
+                    yesorno = true;
+                }
+            }
+        }
+        return yesorno;
     }
 
     /**
      * Deletes a city
      * @param city contains the city we want to delete
      */
-    public void deletecity (City city){
-        cities.remove(city);
+    public void deletecity (City city) throws Exception {
+        boolean yesorno = true;
+        for (int i = 0; i < cities.size(); i++) {
+            if (city.getCityName() == cities.get(i).getCityName()) {
+                if (city.getProvinceName() == cities.get(i).getProvinceName()) {
+                    yesorno = false;
+                    cities.remove(cities.get(i));
+                }
+            }
+            if (yesorno) {
+                throw new Exception("City does not exist in the list");
+            }
+        }
     }
 
     public int listlength (){

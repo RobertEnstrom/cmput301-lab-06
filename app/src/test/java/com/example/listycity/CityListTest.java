@@ -46,27 +46,25 @@ public class CityListTest {
     }
 
     @Test
-    void testhasanddeletecities (){
+    void testhasCity (){
         CityList cityList = mockCityList(); //Makes the list of cities
-        City city = new City("Calgary", "AB");
-        cityList.add(city);
+        assertTrue(cityList.hasCity(new City ("Edmonton", "Alberta"))); // It exists in the list so it will work
+        assertFalse(cityList.hasCity(new City("Dildo", "Newfoundland"))); // Does not exist in city list so it will pass
+    }
 
-        assertEquals(2, cityList.listlength()); //Should pass as length is 2 (There is a previous city in the list)
+    @Test
+    void testdeleteCity (){
+        CityList cityList = mockCityList(); //Makes the list of cities
+        Exception exception = assertThrows(Exception.class,() -> cityList.deletecity(new City ("Calgary", "Alberta"))); //City doesn't exist so we will get exception
+        try {cityList.deletecity(new City("Edmonton", "Alberta"));} //City does exist so we don't have any exceptions
+        catch (Exception e){}
+        assertEquals(0, cityList.listlength()); // Should be true as we removed Edmonton
+    }
 
-        if (cityList.hasCity(city)){ //Should not throw a RuntimeException
-            cityList.deletecity(city);
-        }
-        else{
-            throw new RuntimeException();
-        }
-
-        assertEquals(2, cityList.listlength()); // Will fail as the length should be 1
-
-        if (cityList.hasCity(city)){ // Will throw runtime exception
-            cityList.deletecity(city);
-        }
-        else{
-            throw new RuntimeException();
-        }
+    @Test
+    void testcityCount (){
+        CityList cityList = mockCityList(); //Makes the list of cities
+        assertTrue( 1 == cityList.listlength());//Should work as list length is 1
+        assertFalse(2 == cityList.listlength());  //Should work as list length is not 2
     }
 }
